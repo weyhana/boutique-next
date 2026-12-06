@@ -1,48 +1,61 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
-const links = [
+const LINKS = [
   { href: "/", label: "Accueil" },
-  { href: "/produits", label: "Produits" },
   { href: "/clients", label: "Clients" },
+  { href: "/produits", label: "Produits" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, logout } = useAuth();
+
+  async function handleLogout() {
+    await logout();
+    router.replace("/connexion");
+  }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/60 bg-white/70 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex size-10 items-center justify-center rounded-2xl bg-linear-to-br from-indigo-600 via-violet-600 to-fuchsia-500 text-xl shadow-lg shadow-indigo-300/50">
-            🛍️
-          </span>
-          <span className="hidden text-lg font-extrabold tracking-tight text-slate-900 sm:inline">
-            Weyhana<span className="text-indigo-600">Shop</span>
-          </span>
+    <header className="sticky top-0 z-40 border-b border-white/40 bg-white/70 backdrop-blur-xl">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <Link href="/" className="text-lg font-extrabold tracking-tight text-slate-900">
+          Boutique<span className="text-indigo-600">.</span>
         </Link>
 
-        <ul className="flex items-center gap-1 rounded-full bg-slate-100/80 p-1">
-          {links.map((link) => {
-            const active = pathname === link.href;
+        <ul className="flex items-center gap-1">
+          {LINKS.map((l) => {
+            const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
             return (
-              <li key={link.href}>
+              <li key={l.href}>
                 <Link
-                  href={link.href}
-                  className={`block rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+                  href={l.href}
+                  className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                     active
-                      ? "bg-white text-indigo-700 shadow-sm"
-                      : "text-slate-600 hover:text-indigo-600"
+                      ? "bg-slate-900 text-white"
+                      : "text-slate-600 hover:bg-slate-900/5 hover:text-slate-900"
                   }`}
                 >
-                  {link.label}
+                  {l.label}
                 </Link>
               </li>
             );
           })}
         </ul>
+
+        <div className="flex items-center gap-3">
+          <span className="hidden max-w-48 truncate text-sm text-slate-500 sm:block">{user?.email}</span>
+          <button
+            onClick={handleLogout}
+            className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+          >
+            Déconnexion
+          </button>
+        </div>
       </nav>
     </header>
   );

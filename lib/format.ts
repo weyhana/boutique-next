@@ -1,6 +1,8 @@
-export function formatFcfa(value: string | number) {
-  return new Intl.NumberFormat("fr-FR").format(Number(value)) + " FCFA";
+export function formatFcfa(value: number | string): string {
+  const n = Number(value);
+  return new Intl.NumberFormat("fr-FR").format(Number.isFinite(n) ? n : 0) + " FCFA";
 }
 
-export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+// Vide = même origine : les appels /api/... passent par les rewrites de next.config.ts
+// vers Express (cookies envoyés automatiquement, pas de CORS).
+export const API_BASE = "";
