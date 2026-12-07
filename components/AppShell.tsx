@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FullPageLoader from "@/components/FullPageLoader";
 
-const PUBLIC_PATHS = ["/connexion", "/inscription"];
+const PUBLIC_PATHS = ["/connexion", "/inscription", "/mot-de-passe-oublie"];
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();

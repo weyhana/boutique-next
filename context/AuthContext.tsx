@@ -10,6 +10,7 @@ type AuthState = {
   loading: boolean;
   login: (email: string, password: string, remember: boolean) => Promise<void>;
   register: (email: string, password: string, confirmPassword: string) => Promise<void>;
+  resetPassword: (email: string, password: string, confirmPassword: string) => Promise<void>;
   logout: () => Promise<void>;
 };
 
@@ -47,13 +48,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await call("register", "POST", { email, password, confirmPassword });
   }, []);
 
+  const resetPassword = useCallback(async (email: string, password: string, confirmPassword: string) => {
+    await call("reset-password", "POST", { email, password, confirmPassword });
+  }, []);
+
   const logout = useCallback(async () => {
     await call("logout", "POST").catch(() => {});
     setUser(null);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, resetPassword, logout }}>
       {children}
     </AuthContext.Provider>
   );

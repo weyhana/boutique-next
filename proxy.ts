@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/connexion", "/inscription"];
+const PUBLIC_PATHS = ["/connexion", "/inscription", "/mot-de-passe-oublie"];
 
 // Next 16 : proxy.ts remplace middleware.ts
 export function proxy(request: NextRequest) {

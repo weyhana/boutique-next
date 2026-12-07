@@ -24,7 +24,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-white/40 bg-white/70 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="text-lg font-extrabold tracking-tight text-slate-900">
-          Boutique<span className="text-indigo-600">.</span>
+          Weyhana Shop
         </Link>
 
         <ul className="flex items-center gap-1">

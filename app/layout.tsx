@@ -8,7 +8,7 @@ import AppShell from "@/components/AppShell";
 const font = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
-  title: "Boutique",
+  title: "Weyhana Shop",
   description: "Gestion des clients et des produits",
 };
 
