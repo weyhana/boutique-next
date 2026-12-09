@@ -12,4 +12,7 @@ export const produitFields: Field[] = [
   { name: "Nom", label: "Nom du produit", required: true, placeholder: "Clavier" },
   { name: "Prix", label: "Prix (FCFA)", type: "number", required: true, min: 0, step: "0.01" },
   { name: "Stock", label: "Stock", type: "number", required: true, min: 0, step: "1" },
+  { name: "Categorie", label: "Catégorie (site client)", placeholder: "Casques, Téléphones, Webcams..." },
+  { name: "Image", label: "Lien de l'image (site client)", placeholder: "https://..." },
+  { name: "Description", label: "Description (site client)", placeholder: "Quelques mots sur le produit" },
 ];

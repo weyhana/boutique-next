@@ -95,7 +95,7 @@ export default function AuthCard({ initialMode }: { initialMode: Mode }) {
 
   const isLogin = mode === "login";
   const isRegister = mode === "register";
-  const isForgot = mode === "forgot";
+  
 
   function switchTo(next: Mode, keepInfo = false) {
     setMode(next);
@@ -156,7 +156,7 @@ export default function AuthCard({ initialMode }: { initialMode: Mode }) {
       <div className="auth-blob auth-blob-1" />
       <div className="auth-blob auth-blob-2" />
 
-      <div className="relative z-10 flex w-full max-w-4xl animate-pop overflow-hidden rounded-3xl bg-white shadow-2xl shadow-black/40 md:h-[min(600px,calc(100dvh_-_2rem))]">
+      <div className="relative z-10 flex w-full max-w-4xl animate-pop overflow-hidden rounded-3xl bg-white shadow-2xl shadow-black/40 md:h-[min(600px,calc(100dvh-2rem))]">
         {/* Panneau sombre (caché sur téléphone) : glisse de gauche à droite */}
         <aside
           className={`relative hidden flex-col justify-between overflow-hidden bg-slate-950 p-8 text-white transition-transform duration-700 ease-[cubic-bezier(.77,0,.18,1)] md:flex md:w-1/2 ${

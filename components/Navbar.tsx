@@ -8,6 +8,8 @@ const LINKS = [
   { href: "/", label: "Accueil" },
   { href: "/clients", label: "Clients" },
   { href: "/produits", label: "Produits" },
+  { href: "/commandes", label: "Commandes" },
+  { href: "/livraisons", label: "Livraisons" },
 ];
 
 export default function Navbar() {
